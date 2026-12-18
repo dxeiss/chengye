@@ -63,3 +63,5 @@
   --fish-zoom:1.12;          /* увеличение в центре линзы: 1 = нет, 1.12 = слегка увеличивает центр, компенсируя сжатие по краям */
   --fish-radius:80;        /* радиус линзы, % ширины сцены (меньше = эффект локальнее и резче) */
 }
+.scan::after{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(transparent,rgba(var(--roll-rgb),var(--scan-roll)),transparent);animation:roll var(--roll-speed) linear infinite;will-change:transform}
+@keyframes roll{from{transform:translateY(-100%)}to{transform:translateY(455%)}}
