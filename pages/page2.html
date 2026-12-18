@@ -35,5 +35,6 @@
 	const lost=document.querySelector('.lost');
 	new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){lost.classList.add('show');o.disconnect()}},{threshold:.6}).observe(lost);
 </script>
+<script src="../scan.js"></script>
 </body>
 </html>
