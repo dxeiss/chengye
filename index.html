@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CH3NGY3</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link
+		rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Fira+Code:wght@400;700&family=IBM+Plex+Mono:wght@400;700&family=Roboto+Mono:wght@400;700&family=Source+Code+Pro:wght@400;700&family=PT+Mono&family=VT323&family=Ubuntu+Mono:wght@400;700&display=swap"
+	>
+	<link rel="stylesheet" href="settings.css">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+	<svg class="defs" aria-hidden="true">
+		<defs>
+			<filter id="red" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
+				<feColorMatrix values="1.3 0 0 0 0  0 .8 0 0 0  0 0 .8 0 0  0 0 0 1 0" />
+			</filter>
+			<filter id="fa" color-interpolation-filters="sRGB">
+				<feFlood style="flood-color:var(--crack-a)" />
+				<feComposite in2="SourceGraphic" operator="in" />
+			</filter>
+			<filter id="fb" color-interpolation-filters="sRGB">
+				<feFlood style="flood-color:var(--crack-b)" />
+				<feComposite in2="SourceGraphic" operator="in" />
+			</filter>
+		</defs>
+	</svg>
+
+	<div class="stage" id="stage">
+		<!-- ТЕКСТ НА ФОНЕ: одна строка = один <div class="dl">. Слова мерцают сами.
+		     НАСТРОЙКА ОТДЕЛЬНОЙ СТРОКИ. Через пробел добавляй классы:
+		       шрифт:   f-jb f-fira f-plex f-roboto f-source f-pt f-vt f-ubuntu f-courier
+		       размер:  s-xl s-l s-s s-xs          отступ слева: i1 i2 i3 i4
+		       зазор сверху: g1 g2 g3              жирный: bold      притушить: faint
+		       мерцание: still (не мерцает)   linef (мерцает вся строка целиком, а не по словам)
+		       Пример: <div class="dl f-vt s-l i2 still">Текст</div>
+		     Любые свои значения можно писать прямо в style="...":
+		       style="font-family:'Courier New'; font-size:1.4em; margin-left:7cqw; color:#f66; letter-spacing:.2em"
+		       style="--glow:120,200,255; --glow-str:1.5; --glow-size:1.3; --op:.7"   (цвет, яркость, размер свечения, макс. яркость строки)
+		     Скорость и глубина мерцания строки: data-speed="2" (в 2 раза быстрее), data-min="0.3" (гаснет только до 30%) -->
+
+		<div class="dossier">
+			<div class="dl">// DOSSIER: GUAN CHENGYE</div>
+			<div class="dl still">---------------------------</div>
+			<div class="dl">Gender: Male</div>
+			<div class="dl">Height: 6'1 / 186 cm</div>
+			<div class="dl">Weight: 85 kg</div>
+			<div class="dl">Position: Deputy Leader of Blastide</div>
+			<div class="dl">Dates: ##.##.#### - ##.##.#### / </div>
+			<div class="dl">/ 20.03.3109 - Present</div>
+			<div class="dl">Status: Active</div>
+			<div class="dl">DOB: 01.06.3070/#### (~87 y.o.)</div>
+			<div class="dl">Birthplace: Corsarlett</div>
+			<div class="dl">Last known adress: ####### ##</div>
+			<div class="dl">Race: Sara</div>
+		</div>
+
+		<div class="fig" id="fig">
+			<!-- ОСКОЛКИ -->
+			<div class="shard" id="s1" style="left:43.928%;top:46.795%;width:25.461%;height:28.013%;--dx:-0.89;--dy:0.46;--dur:5.6s;--dl:-1.7s">
+				<div class="in">
+					<img src="img/s1.webp" alt="">
+					<img class="ga" src="img/g1a.webp" alt="">
+					<img class="gb" src="img/g1b.webp" alt="">
+				</div>
+			</div>
+
+			<div class="shard" id="s2" style="left:48.367%;top:37.179%;width:21.776%;height:48.526%;--dx:-0.46;--dy:0.89;--dur:6.2s;--dl:-3.4s">
+				<div class="in">
+					<img src="img/s2.webp" alt="">
+					<img class="ga" src="img/g2a.webp" alt="">
+					<img class="gb" src="img/g2b.webp" alt="">
+				</div>
+			</div>
+
+			<div class="shard" id="s3" style="left:64.405%;top:49.359%;width:13.317%;height:37.372%;--dx:0.15;--dy:0.99;--dur:6.8s;--dl:-5.1s">
+				<div class="in">
+					<img src="img/s3.webp" alt="">
+					<img class="ga" src="img/g3a.webp" alt="">
+					<img class="gb" src="img/g3b.webp" alt="">
+				</div>
+			</div>
+
+			<div class="shard" id="s4" style="left:66.248%;top:46.667%;width:23.744%;height:39.872%;--dx:0.58;--dy:0.81;--dur:7.4s;--dl:-6.8s">
+				<div class="in">
+					<img src="img/s4.webp" alt="">
+					<img class="ga" src="img/g4a.webp" alt="">
+					<img class="gb" src="img/g4b.webp" alt="">
+				</div>
+			</div>
+
+			<div class="shard" id="s5" style="left:66.248%;top:38.333%;width:7.580%;height:17.372%;--dx:0.83;--dy:-0.56;--dur:8.0s;--dl:-8.5s">
+				<div class="in">
+					<img src="img/s5.webp" alt="">
+					<img class="ga" src="img/g5a.webp" alt="">
+					<img class="gb" src="img/g5b.webp" alt="">
+				</div>
+			</div>
+
+			<div class="shard" id="s6" style="left:67.630%;top:14.615%;width:8.878%;height:33.846%;--dx:0.29;--dy:-0.96;--dur:8.6s;--dl:-10.2s">
+				<div class="in">
+					<img src="img/s6.webp" alt="">
+					<img class="ga" src="img/g6a.webp" alt="">
+					<img class="gb" src="img/g6b.webp" alt="">
+				</div>
+			</div>
+
+			<div class="shard" id="s7" style="left:58.543%;top:10.897%;width:16.206%;height:40.897%;--dx:-0.09;--dy:-1.00;--dur:9.2s;--dl:-11.9s">
+				<div class="in">
+					<img src="img/s7.webp" alt="">
+					<img class="ga" src="img/g7a.webp" alt="">
+					<img class="gb" src="img/g7b.webp" alt="">
+				</div>
+			</div>
+
+			<div class="shard" id="s8" style="left:49.665%;top:11.154%;width:20.184%;height:40.641%;--dx:-0.55;--dy:-0.84;--dur:9.8s;--dl:-13.6s">
+				<div class="in">
+					<img src="img/s8.webp" alt="">
+					<img class="ga" src="img/g8a.webp" alt="">
+					<img class="gb" src="img/g8b.webp" alt="">
+				</div>
+			</div>
+
+			<div class="shard" id="s9" style="left:49.162%;top:25.962%;width:20.603%;height:27.821%;--dx:-0.88;--dy:-0.47;--dur:10.4s;--dl:-15.3s">
+				<div class="in">
+					<img src="img/s9.webp" alt="">
+					<img class="ga" src="img/g9a.webp" alt="">
+					<img class="gb" src="img/g9b.webp" alt="">
+				</div>
+			</div>
+
+			<!-- УКАЗАТЕЛИ: название поля внутри <span class="tail"> -->
+			<div class="label left" id="l1" style="left:48.20%;top:59.41%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">rand ??</span>
+			</div>
+
+			<div class="label left" id="l2" style="left:51.69%;top:69.79%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">variable</span>
+			</div>
+
+			<div class="label right" id="l3" style="left:73.41%;top:72.72%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">position</span>
+			</div>
+
+			<div class="label right" id="l4" style="left:83.57%;top:70.28%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">chrome</span>
+			</div>
+
+			<div class="label right" id="l5" style="left:73.61%;top:47.30%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">cure</span>
+			</div>
+
+			<div class="label right" id="l6" style="left:75.17%;top:30.92%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">Race</span>
+			</div>
+
+			<div class="label right" id="l7" style="left:70.19%;top:27.15%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">log</span>
+			</div>
+
+			<div class="label left" id="l8" style="left:50.62%;top:29.45%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">evrday</span>
+			</div>
+
+			<div class="label left" id="l9" style="left:51.13%;top:42.19%">
+				<i class="dot"></i>
+				<svg class="diag" viewBox="0 0 14 11" preserveAspectRatio="none">
+					<line x1="0" y1="0" x2="14" y2="11" vector-effect="non-scaling-stroke" />
+				</svg>
+				<span class="tail">dossier</span>
+			</div>
+
+			<!-- ССЫЛКИ: href у каждого осколка -->
+			<a
+				class="hit"
+				data-i="1"
+				href="pages/page1.html"
+				aria-label="Поле 1"
+				style="left:43.928%;top:46.795%;width:25.461%;height:28.013%;clip-path:polygon(93.26% 12.36%,88.65% 10.76%,87.66% 12.13%,85.36% 13.50%,82.07% 14.42%,79.28% 14.42%,74.51% 13.04%,64.14% 12.36%,61.35% 10.76%,58.55% 10.98%,57.89% 11.67%,57.24% 14.65%,59.05% 14.87%,59.21% 17.62%,57.73% 17.85%,56.58% 16.25%,56.58% 14.87%,56.09% 14.87%,52.30% 9.38%,49.34% 9.38%,48.03% 10.98%,45.72% 16.25%,39.80% 34.32%,38.32% 36.61%,33.39% 37.99%,27.30% 42.79%,23.19% 45.31%,11.18% 47.37%,6.74% 48.74%,6.58% 49.43%,10.53% 58.81%,12.50% 62.01%,17.93% 74.14%,18.26% 75.74%,19.57% 75.51%,22.86% 82.84%,24.67% 85.81%,25.82% 88.56%,25.66% 90.39%,32.57% 84.67%,42.76% 73.68%,54.93% 62.47%,59.05% 56.29%,61.35% 51.72%,66.12% 45.54%,83.39% 29.06%,85.69% 25.40%,87.34% 24.26%,87.66% 22.43%,89.14% 20.59%,88.98% 17.85%,90.95% 15.33%,91.94% 15.10%)"
+			></a>
+
+			<a
+				class="hit"
+				data-i="2"
+				href="pages/page2.html"
+				aria-label="Поле 2"
+				style="left:48.367%;top:37.179%;width:21.776%;height:48.526%;clip-path:polygon(89.62% 24.57%,88.85% 24.70%,88.85% 26.16%,83.27% 29.85%,83.27% 31.84%,81.73% 32.63%,81.54% 33.16%,78.08% 35.80%,74.62% 37.65%,68.27% 40.29%,64.42% 42.54%,58.27% 45.18%,50.38% 49.67%,48.27% 52.31%,44.23% 55.35%,39.81% 57.07%,30.96% 61.29%,20.19% 67.11%,7.88% 72.79%,12.69% 77.94%,22.88% 86.00%,26.15% 87.19%,29.81% 87.98%,39.04% 89.43%,42.50% 89.70%,53.65% 91.81%,67.31% 93.66%,80.77% 94.58%,82.50% 89.56%,82.50% 86.92%,83.85% 82.03%,83.65% 79.39%,85.58% 72.52%,85.77% 67.50%,87.31% 60.24%,87.31% 57.20%,89.42% 50.99%,90.00% 46.24%,91.54% 42.40%,91.35% 37.25%,92.12% 30.38%,91.54% 28.93%,91.54% 26.95%)"
+			></a>
+
+			<a
+				class="hit"
+				data-i="3"
+				href="pages/page3.html"
+				aria-label="Поле 3"
+				style="left:64.405%;top:49.359%;width:13.317%;height:37.372%;clip-path:polygon(29.25% 6.86%,29.56% 13.21%,27.99% 18.35%,28.93% 22.30%,26.42% 26.76%,25.47% 33.79%,21.70% 42.02%,20.75% 51.63%,19.50% 55.92%,19.50% 59.86%,16.04% 70.50%,16.35% 74.27%,13.84% 80.62%,12.58% 88.34%,27.36% 88.68%,34.59% 89.54%,56.29% 91.08%,56.92% 92.11%,62.58% 92.62%,87.11% 92.97%,82.39% 85.59%,74.53% 77.02%,72.33% 72.21%,64.15% 63.12%,59.75% 57.12%,56.29% 50.26%,51.57% 37.39%,42.14% 20.58%,32.08% 10.46%,31.76% 9.09%,29.87% 6.86%)"
+			></a>
+
+			<a
+				class="hit"
+				data-i="4"
+				href="pages/page4.html"
+				aria-label="Поле 4"
+				style="left:66.248%;top:46.667%;width:23.744%;height:39.872%;clip-path:polygon(7.05% 6.43%,8.11% 9.00%,8.82% 14.95%,10.05% 16.08%,11.64% 19.94%,14.29% 23.63%,17.46% 30.55%,19.22% 36.17%,19.93% 40.03%,21.52% 44.21%,21.87% 46.95%,25.04% 59.65%,26.46% 63.02%,31.39% 71.86%,35.27% 82.48%,38.45% 87.46%,39.86% 91.96%,40.92% 93.41%,41.09% 92.93%,54.50% 92.28%,62.26% 91.16%,76.54% 81.35%,92.77% 71.70%,84.66% 67.68%,80.42% 66.72%,74.60% 64.15%,64.37% 56.43%,61.90% 54.98%,60.85% 53.38%,58.73% 48.23%,56.97% 41.80%,56.79% 39.71%,55.03% 34.24%,53.26% 31.67%,52.56% 31.51%,52.56% 31.03%,41.98% 30.55%,29.98% 28.94%,24.16% 29.10%,22.22% 28.30%,21.34% 27.33%,20.28% 24.60%,20.28% 15.92%,14.46% 11.74%,10.76% 8.04%,8.82% 7.88%,7.76% 6.59%)"
+			></a>
+
+			<a
+				class="hit"
+				data-i="5"
+				href="https://vincent.works/visualisers/"
+				aria-label="Поле 5"
+				style="left:66.248%;top:38.333%;width:7.580%;height:17.372%;clip-path:polygon(77.35% 15.13%,67.40% 20.30%,64.64% 23.99%,59.12% 28.04%,51.93% 31.00%,44.75% 35.42%,44.20% 39.11%,40.33% 45.39%,22.10% 62.36%,25.41% 67.90%,34.25% 68.27%,51.93% 79.34%,55.25% 83.03%,63.54% 84.87%,60.77% 82.29%,60.22% 79.34%,60.77% 58.30%,66.30% 54.24%,69.06% 53.51%,74.59% 54.24%,76.24% 57.20%,76.80% 55.72%,73.48% 46.49%,72.93% 26.94%)"
+			></a>
+
+			<a
+				class="hit"
+				data-i="6"
+				href="pages/page6.html"
+				aria-label="Поле 6"
+				style="left:67.630%;top:14.615%;width:8.878%;height:33.846%;clip-path:polygon(29.72% 7.58%,28.77% 7.77%,28.77% 14.39%,30.19% 25.95%,27.36% 33.90%,26.42% 42.42%,23.58% 46.21%,25.00% 56.06%,23.58% 67.80%,22.17% 72.54%,18.87% 78.79%,21.23% 79.73%,22.64% 81.25%,22.64% 83.52%,21.70% 84.09%,22.17% 90.15%,20.28% 92.05%,27.83% 87.12%,32.55% 85.23%,34.91% 85.23%,37.26% 84.47%,41.51% 81.25%,49.06% 78.03%,50.94% 76.70%,48.58% 76.52%,48.58% 75.19%,58.49% 70.08%,61.32% 70.08%,62.74% 67.42%,62.26% 64.39%,63.21% 63.83%,65.09% 63.83%,68.87% 59.09%,68.40% 54.55%,69.81% 54.36%,71.23% 51.89%,74.53% 52.08%,80.66% 58.90%,76.42% 47.73%,70.75% 42.23%,70.75% 40.91%,75.00% 37.31%,73.58% 36.74%,70.75% 33.33%,68.87% 29.36%,64.15% 23.67%,58.96% 20.08%,45.28% 13.07%)"
+			></a>
+
+			<a
+				class="hit"
+				data-i="7"
+				href="pages/page7.html"
+				aria-label="Поле 7"
+				style="left:58.543%;top:10.897%;width:16.206%;height:40.897%;clip-path:polygon(10.59% 7.37%,13.70% 11.60%,18.09% 21.00%,22.48% 27.27%,24.03% 31.03%,26.10% 34.01%,26.61% 36.05%,27.91% 37.15%,32.04% 45.30%,35.66% 54.39%,39.02% 59.40%,42.89% 67.40%,50.90% 75.08%,51.94% 78.37%,51.94% 81.19%,56.59% 84.80%,57.62% 86.83%,57.36% 87.93%,58.40% 90.75%,58.40% 92.63%,59.17% 93.57%,59.95% 92.48%,61.76% 91.69%,62.53% 90.60%,63.82% 89.97%,63.82% 89.34%,68.99% 83.07%,68.99% 76.80%,67.18% 73.51%,67.18% 71.16%,68.48% 68.34%,70.03% 61.44%,70.03% 54.55%,69.25% 48.75%,71.06% 43.10%,71.32% 37.62%,72.87% 28.84%,72.09% 16.46%,72.61% 15.83%,70.80% 17.40%,69.25% 17.40%,64.86% 14.26%,58.66% 11.60%,49.10% 8.78%,40.57% 7.21%,32.56% 6.43%,22.74% 6.27%)"
+			></a>
+
+			<a
+				class="hit"
+				data-i="8"
+				href="pages/page8.html"
+				aria-label="Поле 8"
+				style="left:49.665%;top:11.154%;width:20.184%;height:40.641%;clip-path:polygon(37.14% 8.52%,34.02% 10.57%,33.40% 12.62%,30.08% 13.88%,26.97% 15.62%,22.61% 19.24%,17.01% 22.08%,14.32% 24.29%,12.24% 26.97%,10.58% 30.44%,8.30% 39.59%,8.30% 42.59%,14.32% 49.53%,22.20% 55.52%,51.24% 71.29%,60.58% 75.71%,63.07% 77.44%,66.39% 78.08%,70.54% 79.97%,75.10% 82.81%,79.25% 86.59%,81.33% 87.85%,82.37% 89.75%,83.40% 90.22%,88.17% 90.85%,90.66% 92.43%,91.29% 93.53%,91.08% 87.70%,86.31% 80.13%,84.65% 73.66%,81.33% 70.66%,78.42% 66.88%,76.35% 60.88%,66.60% 37.54%,66.18% 34.23%,64.94% 33.60%,61.20% 23.82%,57.26% 17.03%,55.39% 11.51%,52.90% 7.26%,51.66% 6.31%,47.51% 6.31%,42.74% 6.94%)"
+			></a>
+
+			<a
+				class="hit"
+				data-i="9"
+				href="pages/page9.html"
+				aria-label="Поле 9"
+				style="left:49.162%;top:25.962%;width:20.603%;height:27.821%;clip-path:polygon(10.77% 9.22%,8.94% 14.75%,8.13% 21.20%,8.54% 30.65%,9.76% 37.33%,12.20% 43.32%,13.41% 49.08%,15.65% 54.61%,18.09% 58.29%,19.31% 59.22%,15.65% 52.07%,14.63% 48.39%,14.84% 46.54%,16.06% 46.54%,19.92% 52.53%,21.54% 57.14%,23.58% 65.67%,23.98% 64.06%,25.41% 64.29%,26.83% 70.05%,27.85% 70.28%,28.25% 71.66%,28.86% 68.43%,28.66% 63.82%,30.08% 63.59%,34.55% 70.51%,37.40% 73.27%,34.55% 69.35%,31.50% 62.67%,31.50% 60.83%,32.93% 60.60%,34.76% 63.59%,37.80% 66.82%,39.63% 73.04%,39.84% 69.59%,41.26% 69.35%,46.14% 73.96%,46.95% 75.58%,47.56% 78.80%,47.36% 85.25%,46.95% 86.18%,51.83% 86.41%,52.85% 86.87%,53.05% 87.56%,54.67% 88.02%,64.84% 88.02%,75.00% 90.55%,77.24% 89.40%,81.71% 88.25%,84.76% 86.64%,87.40% 86.87%,89.02% 88.25%,89.43% 88.02%,90.24% 84.33%,90.85% 83.41%,91.67% 83.18%,91.06% 81.11%,87.80% 78.80%,83.94% 77.42%,81.91% 73.96%,75.41% 66.59%,72.56% 64.06%,67.48% 60.60%,65.24% 59.91%,57.32% 53.46%,48.58% 47.24%,29.47% 31.80%,18.29% 20.51%,15.85% 17.51%,13.62% 12.90%)"
+			></a>
+		</div>
+	</div>
+
+	<div class="tint"></div>
+	<div class="scan"></div>
+	<script src="main.js"></script>
+</body>
+</html>
