@@ -1,9 +1,5 @@
 html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 40%,var(--bg),var(--bg2));background-attachment:fixed}
 body{color:var(--txt);font:17px/1.8 var(--font)}
-.tint{position:fixed;inset:0;pointer-events:none;z-index:45;background:var(--tint-color);mix-blend-mode:var(--tint-mode);opacity:var(--tint-strength)}
-.scan{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(var(--scan-rgb),var(--scan-dark)) 0 1px,transparent 1px var(--scan-gap))}
-.scan::after{content:"";position:absolute;left:0;right:0;height:22%;background:linear-gradient(transparent,rgba(var(--roll-rgb),var(--scan-roll)),transparent);animation:roll var(--roll-speed) linear infinite}
-@keyframes roll{from{top:-22%}to{top:100%}}
 main{max-width:680px;margin:10vh auto;padding:0 24px}
 h1{font-weight:400;letter-spacing:.06em;text-shadow:0 0 .5em rgba(var(--glow),.7)}
 .back{color:var(--txt);opacity:.7;text-decoration:none;font-size:14px}

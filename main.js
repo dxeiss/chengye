@@ -1,6 +1,5 @@
-/* ---- общие настройки мерцания слов ---- */
-const FLICKER={minOpacity:[.0,.6],   // насколько сильно слово гаснет (от..до)
-               duration:[1,6]};      // длительность цикла мерцания, секунды (больше = медленнее)
+const FLICKER={minOpacity:[.0,.6],
+               duration:[1,6]};
 
 const stage=document.getElementById('stage');
 function set(i,on){document.getElementById('s'+i).classList.toggle('on',on);document.getElementById('l'+i).classList.toggle('on',on);stage.classList.toggle('active',on)}
@@ -8,8 +7,6 @@ document.querySelectorAll('.hit').forEach(a=>{const i=a.dataset.i;
  a.addEventListener('mouseenter',()=>set(i,true));a.addEventListener('mouseleave',()=>set(i,false));
  a.addEventListener('focus',()=>set(i,true));a.addEventListener('blur',()=>set(i,false))});
 
-// мерцание: каждое слово само по себе (или вся строка целиком, если у строки класс linef)
-// у строки можно задать data-speed="2" (быстрее) и data-min="0.3" или data-min="0.1,0.4"
 const r=([a,b])=>a+Math.random()*(b-a);
 document.querySelectorAll('.dl').forEach(el=>{
   const sp=parseFloat(el.dataset.speed)||1;
@@ -18,7 +15,7 @@ document.querySelectorAll('.dl').forEach(el=>{
   const durR=FLICKER.duration.map(x=>x/sp);
   const whole=el.classList.contains('linef');
   const L={d:r(durR),o:r(durR),mn:r(mnR)};
-  el.textContent.split(/(\s+)/).forEach((p,k,arr)=>{ if(k===0)el.textContent='';
+  el.textContent.split(/(\s+)/).forEach((p,k)=>{ if(k===0)el.textContent='';
     if(!p||/^\s+$/.test(p)){el.append(p);return}
     const s=document.createElement('span');s.className='w';s.textContent=p;
     const v=whole?L:{d:r(durR),o:r(durR),mn:r(mnR)};
@@ -27,8 +24,6 @@ document.querySelectorAll('.dl').forEach(el=>{
     s.style.setProperty('--mn',v.mn.toFixed(2));
     el.append(s)})});
 
-
-// ---- РЫБИЙ ГЛАЗ для текста на фоне. Настройки: --fish-* в settings.css (--fish-strength:0 = выключен) ----
 (function(){
   const cs=getComputedStyle(document.documentElement);
   const num=n=>parseFloat(cs.getPropertyValue(n));
@@ -44,7 +39,6 @@ document.querySelectorAll('.dl').forEach(el=>{
     const cx=st.left+num('--fish-x')/100*st.width, cy=st.top+num('--fish-y')/100*st.height, R=num('--fish-radius')/100*st.width;
     chars.forEach(s=>s.style.transform='none');
     const pts=chars.map(s=>{const b=s.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]});
-    // бочкообразное искажение: в центре линзы масштаб равен Z, к краям буквы сжимаются и строки выгибаются
     const Z=num('--fish-zoom')||1;
     const m=(x,y)=>{const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy)/R,g=Z/(1+A*r);return [cx+dx*g,cy+dy*g]};
     chars.forEach((s,i)=>{const [x,y]=pts[i],p=m(x,y),px=m(x+1,y),py=m(x,y+1);
@@ -55,9 +49,8 @@ document.querySelectorAll('.dl').forEach(el=>{
   addEventListener('load',apply);addEventListener('resize',apply);
 })();
 
-// ---- случайная ссылка у осколка ----
 const RANDOM={
-  1:[                         // номер осколка
+  1:[
     'https://wordle.belousov.one/word/?id=ru_0YHQvNGP0YLQtdC90LjQtQ%3D%3D',
     'https://wordle.belousov.one/word/?id=ru_0YDQsNGB0LrQvtC7',
 	'https://wordle.belousov.one/word/?id=ru_0YHRgtGA0L7Qs9C%2B0YHRgtGM',
@@ -85,7 +78,6 @@ for(const i in RANDOM){
   const list=RANDOM[i], key='rnd'+i;
   document.querySelector(`.hit[data-i="${i}"]`).addEventListener('click',e=>{
     e.preventDefault();
-    // «мешок»: пока не покажет все сайты, ни один не повторится
     let bag=JSON.parse(localStorage[key]||'[]').filter(u=>list.includes(u));
     if(!bag.length){
       bag=[...list].sort(()=>Math.random()-.5);
@@ -98,7 +90,6 @@ for(const i in RANDOM){
   });
 }
 
-// при возврате кнопкой «назад» опустить выдвинутый осколок
 addEventListener('pageshow',()=>{
   document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'));
   stage.classList.remove('active');
