@@ -1,0 +1,18 @@
+/* Стили для финала страницы: подводка из точек + SIGNAL LOST */
+.lost{margin:1em 0 5em;text-align:center;}
+
+/* точки появляются по одной, с паузой */
+.lost .dots span{display:block;font-size:2.4em;line-height:.9;opacity:0;
+  text-shadow:0 0 .4em rgba(var(--glow),.9),0 0 1.2em rgba(var(--glow),.6)}
+.lost.show .dots span{animation:dotin 1.4s ease-out forwards}
+.lost.show .dots span:nth-child(2){animation-delay:.4s}
+.lost.show .dots span:nth-child(3){animation-delay:.8s}
+@keyframes dotin{0%{opacity:0}25%{opacity:1}45%{opacity:.4}100%{opacity:.85}}
+
+/* сама надпись: включается рывками, потом иногда подёргивается */
+.signal{font-family:"PT Mono",monospace; position:relative;display:inline-block;margin-top:1em;font-size:1.4em;font-weight:400;
+  letter-spacing:.35em;text-indent:.35em;text-transform:uppercase;opacity:0;
+  text-shadow:0 0 .3em rgba(var(--glow),.3),0 0 1em rgba(var(--glow),.6)}
+.lost.show .signal{animation:sigin .7s steps(1) 1.7s forwards,sigflick 6s linear 4.6s infinite}
+@keyframes sigin{0%{opacity:0}15%{opacity:1}30%{opacity:.1}45%{opacity:1}60%{opacity:0}75%,100%{opacity:1}}
+@keyframes sigflick{0%,90%,100%{opacity:1}91%{opacity:.15}92%{opacity:1}94%{opacity:.4}95%{opacity:1}}
