@@ -32,7 +32,7 @@
 
   --scan-dark:.45;
   --scan-rgb:0,0,0;
-  --scan-gap:3px;
+  --scan-gap:5px;
   --scan-roll:.02;
   --roll-rgb:255,233,240;
   --roll-speed:9s;
